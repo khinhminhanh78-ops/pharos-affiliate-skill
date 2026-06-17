@@ -26,6 +26,8 @@
 
 **Earnings stats assume standard ERC-20 behaviour.** `volumeToken` and `earnedToken` are derived from the `amount` argument, not from measured balance changes. Fee-on-transfer tokens or rebasing tokens will cause these stats to overstate the amounts actually received by payees. The contract itself holds no token balance, so the reporting inaccuracy is a display issue only — funds do flow correctly to whatever the token contract delivers.
 
+**Max 50 payees per split (gas-DoS guard); every payee must have a non-zero bps.** Splits with more than 50 payees are rejected outright to bound gas costs. Every entry in the `bps` array must be greater than zero — a zero-bps payee is a no-op config that would silently receive nothing.
+
 **Integer-division dust goes to the last payee.** For very small payment amounts, rounding may cause the last payee to receive one or two wei-units more than their exact BPS share. This is predictable and documented; all funds are always fully distributed.
 
 ---

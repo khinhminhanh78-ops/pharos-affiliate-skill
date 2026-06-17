@@ -16,6 +16,8 @@ contract AffiliateSplitter is ReentrancyGuard {
         bool exists;
     }
 
+    uint256 public constant MAX_PAYEES = 50;
+
     mapping(uint256 => Split) internal splits;
     uint256 public nextSplitId = 1;
 
@@ -34,9 +36,11 @@ contract AffiliateSplitter is ReentrancyGuard {
     {
         require(payees.length == bps.length, "Length mismatch");
         require(payees.length > 0, "No payees");
+        require(payees.length <= MAX_PAYEES, "Too many payees");
         uint256 sum;
         for (uint256 i = 0; i < payees.length; i++) {
             require(payees[i] != address(0), "Zero payee");
+            require(bps[i] > 0, "Zero bps");
             sum += bps[i];
         }
         require(sum == 10000, "BPS must total 10000");

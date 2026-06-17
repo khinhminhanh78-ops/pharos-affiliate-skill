@@ -220,6 +220,41 @@ contract AffiliateSplitterTest is Test {
         splitter.pay{value: 10 ether}(id);
     }
 
+    function test_createSplit_revertsOnTooManyPayees() public {
+        uint256 n = 51;
+        address[] memory p = new address[](n);
+        uint16[] memory b = new uint16[](n);
+        for (uint256 i = 0; i < n; i++) {
+            // forge-lint: disable-next-line(unsafe-typecast)
+            p[i] = address(uint160(i + 1)); // safe: i <= 50, well within uint160
+            b[i] = 1;
+        }
+        vm.expectRevert(bytes("Too many payees"));
+        splitter.createSplit(p, b);
+    }
+
+    function test_createSplit_allowsMaxPayees() public {
+        uint256 n = 50;
+        address[] memory p = new address[](n);
+        uint16[] memory b = new uint16[](n);
+        for (uint256 i = 0; i < n; i++) {
+            // forge-lint: disable-next-line(unsafe-typecast)
+            p[i] = address(uint160(i + 1)); // safe: i <= 49, well within uint160
+            b[i] = 200; // 50 * 200 = 10000
+        }
+        uint256 id = splitter.createSplit(p, b);
+        assertEq(id, 1);
+    }
+
+    function test_createSplit_revertsOnZeroBps() public {
+        address[] memory p = new address[](2);
+        uint16[] memory b = new uint16[](2);
+        p[0] = alice; b[0] = 10000;
+        p[1] = ref;   b[1] = 0;
+        vm.expectRevert(bytes("Zero bps"));
+        splitter.createSplit(p, b);
+    }
+
     function test_payToken_emitsPaymentReceived() public {
         (address[] memory p, uint16[] memory b) = _payees();
         uint256 id = splitter.createSplit(p, b);

@@ -14,8 +14,8 @@ cast send $SPLITTER "createSplit(address[],uint16[])" "[$PAYEE_A,$PAYEE_B]" "[90
 **Parameters**
 | Name | Type | Notes |
 |---|---|---|
-| payees | address[] | no zero address |
-| bps | uint16[] | same length as payees; sum == 10000 |
+| payees | address[] | no zero address; max 50 payees |
+| bps | uint16[] | same length as payees; each bps must be > 0; sum == 10000 |
 
 **Output parsing:** read the new `splitId` from the `SplitCreated` event in the receipt:
 ```bash
@@ -28,7 +28,9 @@ Or read `cast call $SPLITTER "nextSplitId()(uint256)" --rpc-url $RPC` before the
 |---|---|
 | Length mismatch | payees.length != bps.length |
 | No payees | empty arrays |
+| Too many payees | more than 50 payees |
 | Zero payee | a payee is 0x0 |
+| Zero bps | a payee has 0 basis points |
 | BPS must total 10000 | bps do not sum to 10000 |
 
 **Agent steps:** 1) run write pre-checks; 2) send; 3) parse splitId from event; 4) print explorer link.
