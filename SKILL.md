@@ -11,7 +11,8 @@ per-payee events, and tracks lifetime earnings on-chain.
 - Foundry never auto-reads `$PRIVATE_KEY`; pass `--private-key $PRIVATE_KEY` on every write.
 
 ## Deployed contract
-- Atlantic testnet address: `<filled after Task 7 deploy>`
+- Atlantic testnet address: `0xE50D8f15573501D3A7C0Be433F11A6cE0C97b449` (verified)
+- Explorer: https://atlantic.pharosscan.xyz/address/0xE50D8f15573501D3A7C0Be433F11A6cE0C97b449
 
 ## Capability Index
 | User Need | Capability | Reference |
