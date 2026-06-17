@@ -75,10 +75,14 @@ cast logs --address $SPLITTER "PaymentReceived(uint256,address,address,uint256)"
 ```
 
 ## deploy-verify
+Atlantic testnet: RPC `https://atlantic.dplabs-internal.com`, chain id `688689`, explorer `https://atlantic.pharosscan.xyz/`.
 ```bash
-forge create src/AffiliateSplitter.sol:AffiliateSplitter --rpc-url $RPC --private-key $PRIVATE_KEY
+forge create src/AffiliateSplitter.sol:AffiliateSplitter \
+  --rpc-url $RPC --private-key $PRIVATE_KEY --broadcast
 sleep 10
 forge verify-contract <address> src/AffiliateSplitter.sol:AffiliateSplitter \
-  --rpc-url $RPC --verifier blockscout --verifier-url https://atlantic.pharosscan.xyz/api
+  --chain-id 688689 \
+  --verifier blockscout \
+  --verifier-url https://api.socialscan.io/pharos-atlantic-testnet/v1/explorer/command_api/contract
 ```
-(Confirm the exact verifier flags from the Pharos docs Network / Block Explorer page.)
+(`forge create` needs `--broadcast` to actually send. No constructor args — the contract's constructor is empty.)

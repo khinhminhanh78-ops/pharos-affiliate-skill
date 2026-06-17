@@ -7,7 +7,7 @@ per-payee events, and tracks lifetime earnings on-chain.
 
 ## Prerequisites
 - Foundry installed (`which cast`). If missing: `curl -L https://foundry.paradigm.xyz | bash && foundryup`.
-- `export PRIVATE_KEY=0x...` and `export RPC=<atlantic rpc>` (see assets/networks.json).
+- `export PRIVATE_KEY=0x...` and `export RPC=https://atlantic.dplabs-internal.com` (Atlantic testnet, chain id 688689, symbol PHRS, explorer https://atlantic.pharosscan.xyz/).
 - Foundry never auto-reads `$PRIVATE_KEY`; pass `--private-key $PRIVATE_KEY` on every write.
 
 ## Deployed contract
